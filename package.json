@@ -11,6 +11,7 @@
     "index:google": "node scripts/google-indexing-api.js",
     "ping:google": "node scripts/ping-google-ecosystem.js",
     "calibrate:seo": "node scripts/gemini-seo-calibrate.js",
+    "setup:secrets": "node scripts/setup-github-secrets.js",
     "feeds:sync": "node scripts/generate-feeds-and-sitemaps.js",
     "harden:cloudflare": "node scripts/cloudflare-ecosystem-harden.js",
     "verify:ecosystem": "node scripts/verify-ecosystem.js"
