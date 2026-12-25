@@ -7,6 +7,7 @@ interface Props {
   canonical?: string;
   keywords?: string;
   ogImage?: string;
+  noindex?: boolean;
   faqs?: Array<{ q: string; a: string }>;
 }
 
@@ -16,6 +17,7 @@ const {
   canonical = "https://puraniksabitante.in/",
   keywords = "Puraniks Abitante Bavdhan, Puraniks Abitante Fiore, Puraniks Abitante Pune, Puranik Builders Bavdhan, Puraniks Abitante floor plan, Puraniks Abitante price, Puraniks Abitante brochure, Puraniks Abitante contact number, Puraniks Abitante MahaRERA, 1 BHK flat in Bavdhan Pune, 2 BHK flat in Bavdhan Pune, 3 BHK luxury apartment Bavdhan, Flats near Chandani Chowk, Flats near Hinjewadi IT Park, Oxygen rich homes Bavdhan Pune, Italian themed township Pune",
   ogImage = "https://puraniksabitante.in/images/slider/pweb.webp",
+  noindex = false,
   faqs = []
 } = Astro.props;
 
@@ -592,23 +594,14 @@ const schemaGraph = {
     <meta name="keywords" content={keywords} />
     <meta name="google-site-verification" content="google-site-verification-puraniks-abitante-fiore" />
     
-    <!-- Canonical & 14-Tier Regional Hreflang Tags (Google Global Dominance) -->
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="en-IN" href={canonical} />
-    <link rel="alternate" hreflang="en-US" href={canonical} />
-    <link rel="alternate" hreflang="en-GB" href={canonical} />
-    <link rel="alternate" hreflang="en-AE" href={canonical} />
-    <link rel="alternate" hreflang="en-SG" href={canonical} />
-    <link rel="alternate" hreflang="en-AU" href={canonical} />
-    <link rel="alternate" hreflang="en-CA" href={canonical} />
-    <link rel="alternate" hreflang="en-SA" href={canonical} />
-    <link rel="alternate" hreflang="en-QA" href={canonical} />
-    <link rel="alternate" hreflang="en-KW" href={canonical} />
-    <link rel="alternate" hreflang="en-OM" href={canonical} />
-    <link rel="alternate" hreflang="en-DE" href={canonical} />
-    <link rel="alternate" hreflang="mr-IN" href={canonical} />
-    <link rel="alternate" hreflang="hi-IN" href={canonical} />
-    <link rel="alternate" hreflang="x-default" href={canonical} />
+    <!-- Canonical & Clean Hreflang Tags -->
+    {!noindex && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang="en-IN" href={canonical} />
+        <link rel="alternate" hreflang="x-default" href={canonical} />
+      </>
+    )}
     
     <link rel="manifest" href="/manifest.json" />
     <!-- RSS 2.0, Atom & Merchant Feeds for Google News, Discover & Shopping -->
@@ -617,11 +610,20 @@ const schemaGraph = {
     <link rel="alternate" type="application/xml" title="Google Merchant Center Inventory Feed" href="/merchant-feed.xml" />
 
     <!-- Googlebot & Search Spider Directives -->
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="googlebot-image" content="index, follow, max-image-preview:large" />
-    <meta name="googlebot-news" content="index, follow" />
-    <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    {noindex ? (
+      <>
+        <meta name="robots" content="noindex, nofollow" />
+        <meta name="googlebot" content="noindex, nofollow" />
+      </>
+    ) : (
+      <>
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <meta name="googlebot-image" content="index, follow, max-image-preview:large" />
+        <meta name="googlebot-news" content="index, follow" />
+        <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+      </>
+    )}
     <meta name="revisit-after" content="1 days" />
     <meta name="rating" content="general" />
     <meta name="distribution" content="global" />

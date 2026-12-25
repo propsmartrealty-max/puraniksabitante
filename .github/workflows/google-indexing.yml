@@ -1,4 +1,4 @@
-name: Search Engine Real-Time Indexing & Health Telemetry
+name: Search Engine Real-Time Indexing, Cloudflare & Gemini SEO Automation
 
 on:
   push:
@@ -10,26 +10,65 @@ on:
   workflow_dispatch:
 
 jobs:
-  index-and-verify:
-    name: Dispatch Search Indexing & Telemetry
+  seo-build-and-audit:
+    name: Build, Audit & Gemini SEO Calibration
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Trigger Cloudflare Edge IndexNow Engine
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Synchronize Feeds & Clean Canonical Sitemaps
+        run: npm run feeds:sync
+
+      - name: Build & Prerender Static Site
+        run: npm run build && npm run prerender
+
+      - name: Verify Ecosystem Health
+        run: npm run verify:ecosystem
+
+      - name: Run Gemini SEO Calibration & Canonical Audit
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: npm run calibrate:seo
+
+  cloudflare-and-indexing:
+    name: Cloudflare Hardening, Cache Purge & Search Indexing
+    needs: seo-build-and-audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Harden Cloudflare Edge & Purge Cache
+        if: env.CF_GLOBAL_API_KEY != '' && env.CF_EMAIL != ''
+        env:
+          CF_GLOBAL_API_KEY: ${{ secrets.CF_GLOBAL_API_KEY }}
+          CF_EMAIL: ${{ secrets.CF_EMAIL }}
+          CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
+        run: |
+          node scripts/cloudflare-ecosystem-harden.js
+          if [ -n "$CF_ZONE_ID" ]; then
+            curl -s -X POST "https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache" \
+              -H "X-Auth-Email: ${CF_EMAIL}" \
+              -H "X-Auth-Key: ${CF_GLOBAL_API_KEY}" \
+              -H "Content-Type: application/json" \
+              --data '{"purge_everything":true}'
+          fi
+
+      - name: Trigger Cloudflare Edge IndexNow & Sitemap Pings
         run: |
           echo "Triggering Cloudflare Edge IndexNow notification..."
-          RESPONSE=$(curl -s -X POST https://puraniksabitante.in/api/indexnow)
-          echo "IndexNow Edge Response: $RESPONSE"
-
-      - name: Ping Search Engine Sitemaps
-        run: |
-          echo "Pinging Bing Sitemap Engine..."
-          curl -s -I "https://www.bing.com/ping?sitemap=https%3A%2F%2Fpuraniksabitante.in%2Fsitemap.xml" || true
-
-          echo "Pinging Yandex Webmaster..."
-          curl -s -I "https://webmaster.yandex.com/site/map.xml?host=https%3A%2F%2Fpuraniksabitante.in" || true
+          curl -s -X POST https://puraniksabitante.in/api/indexnow || true
+          npm run ping:google
 
       - name: Execute Google Indexing API
         if: env.GOOGLE_SERVICE_ACCOUNT_JSON != ''
@@ -41,16 +80,10 @@ jobs:
 
       - name: Verify Live Endpoints Health
         run: |
-          echo "Verifying Edge Knowledge Graph API..."
           curl -s -f -o /dev/null https://puraniksabitante.in/api/knowledge-graph || exit 1
-
-          echo "Verifying Google Merchant Center XML Feed..."
+          curl -s -f -o /dev/null https://puraniksabitante.in/sitemap.xml || exit 1
+          curl -s -f -o /dev/null https://puraniksabitante.in/sitemap-index.xml || exit 1
           curl -s -f -o /dev/null https://puraniksabitante.in/merchant-feed.xml || exit 1
-
-          echo "Verifying RSS News Feed..."
           curl -s -f -o /dev/null https://puraniksabitante.in/rss.xml || exit 1
-
-          echo "Verifying PWA Service Worker..."
-          curl -s -f -o /dev/null https://puraniksabitante.in/sw.js || exit 1
-
-          echo "All Core Search Engine Domination Endpoints Healthy and Operational!"
+          curl -s -f -o /dev/null https://puraniksabitante.in/robots.txt || exit 1
+          echo "All Core SEO, Cloudflare & Search Engine Endpoints Healthy!"

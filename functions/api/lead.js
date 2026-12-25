@@ -266,7 +266,7 @@ export async function onRequestPost(context) {
     return new Response(
       JSON.stringify({
         success: true,
-        message: "Thank you! Your inquiry has been sent to propsmartrealty@gmail.com via Resend.",
+        message: "Thank you! Your inquiry has been received by our official sales desk.",
         leadId: leadPayload.leadId,
         edgeLocation: edgeColo,
         timestamp: leadPayload.timeIST

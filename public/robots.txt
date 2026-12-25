@@ -122,10 +122,7 @@ Allow: /
 Allow: /api/knowledge-graph
 Allow: /api/indexnow
 Disallow: /api/lead
-Disallow: /*?*preview=true
 
 # 5. Standard Sitemaps (Google Search Console & RFC 9309 Compliant)
-Sitemap: https://puraniksabitante.in/sitemap.xml
 Sitemap: https://puraniksabitante.in/sitemap-index.xml
-Sitemap: https://puraniksabitante.in/image-sitemap.xml
-Sitemap: https://puraniksabitante.in/video-sitemap.xml
+Sitemap: https://puraniksabitante.in/sitemap.xml

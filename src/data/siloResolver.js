@@ -564,3 +564,72 @@ export function resolveSiloData(slug, title = '', description = '') {
     ]
   };
 }
+
+/**
+ * Authoritative Canonical Hub Registry (Eliminates Keyword Cannibalisation & Duplicate Canonicals in GSC)
+ * Every programmatic permutation maps to ONE primary canonical hub for its search intent.
+ */
+export const CANONICAL_HUBS = [
+  { slug: 'puraniks-abitante-fiore', priority: '0.95', changefreq: 'weekly', image: '/images/slider/pweb.webp', imageTitle: 'Puraniks Abitante Fiore Bavdhan Pune' },
+  { slug: 'puraniks-abitante-fiore-price', priority: '0.95', changefreq: 'daily', image: '/images/slider/pweb.webp', imageTitle: 'Puraniks Abitante Fiore 2026 Price List' },
+  { slug: '1-bhk-flats-bavdhan', priority: '0.90', changefreq: 'weekly', image: '/images/gallery/floor/1.webp', imageTitle: '1 BHK Flats in Bavdhan Pune Floor Plan' },
+  { slug: '2-bhk-flats-bavdhan', priority: '0.90', changefreq: 'weekly', image: '/images/gallery/floor/2.webp', imageTitle: '2 BHK Flats in Bavdhan Pune Floor Plan' },
+  { slug: 'puraniks-abitante-2-5-bhk', priority: '0.85', changefreq: 'weekly', image: '/images/gallery/floor/4.webp', imageTitle: '2.5 BHK Apartments Puraniks Abitante Fiore' },
+  { slug: '3-bhk-flats-bavdhan', priority: '0.90', changefreq: 'weekly', image: '/images/gallery/floor/3.webp', imageTitle: '3 BHK Luxury Flats in Bavdhan Pune' },
+  { slug: 'puraniks-abitante-4-bhk', priority: '0.85', changefreq: 'weekly', image: '/images/slider/pweb.webp', imageTitle: '4 BHK Sky Residences & Penthouses Bavdhan' },
+  { slug: 'puraniks-abitante-floor-plans', priority: '0.90', changefreq: 'weekly', image: '/images/gallery/floor/2.webp', imageTitle: 'Puraniks Abitante Fiore Floor Plans 2D & 3D' },
+  { slug: 'puraniks-abitante-master-plan', priority: '0.85', changefreq: 'weekly', image: '/images/gallery/master/1.webp', imageTitle: 'Puraniks Abitante Fiore 45-Acre Master Plan' },
+  { slug: 'puraniks-abitante-rera', priority: '0.90', changefreq: 'weekly', image: '/images/barcode1.webp', imageTitle: 'Puraniks Abitante Fiore MahaRERA Registrations' },
+  { slug: 'puraniks-abitante-ready-possession', priority: '0.90', changefreq: 'weekly', image: '/images/slider/pmob.webp', imageTitle: 'Ready Possession OC Flats Puraniks Abitante' },
+  { slug: 'bavdhan-connectivity', priority: '0.85', changefreq: 'weekly', image: '/images/map.webp', imageTitle: 'Bavdhan Location & Chandani Chowk Connectivity' },
+  { slug: 'puraniks-abitante-amenities', priority: '0.85', changefreq: 'weekly', image: '/images/gallery/interior/1.webp', imageTitle: 'Club Azzurro & 30+ Resort Amenities Bavdhan' },
+  { slug: 'puraniks-abitante-brochure', priority: '0.85', changefreq: 'weekly', image: '/images/slider/pweb.webp', imageTitle: 'Puraniks Abitante Fiore Official Brochure PDF' },
+  { slug: 'puraniks-abitante-reviews', priority: '0.85', changefreq: 'weekly', image: '/images/slider/pweb.webp', imageTitle: 'Puraniks Abitante Fiore Resident Reviews' },
+  { slug: 'puraniks-abitante-investment', priority: '0.85', changefreq: 'weekly', image: '/images/slider/pweb.webp', imageTitle: 'Puraniks Abitante Fiore ROI & Investment Guide' },
+  { slug: 'puraniks-abitante-vs-baner', priority: '0.80', changefreq: 'weekly', image: '/images/slider/pweb.webp', imageTitle: 'Bavdhan vs Baner vs Kothrud Real Estate Comparison' },
+  { slug: 'puranik-builders', priority: '0.85', changefreq: 'monthly', image: '/images/dev-logo-1.webp', imageTitle: 'Puranik Builders Limited 35-Year Legacy' },
+  { slug: 'puraniks-abitante-site-visit', priority: '0.85', changefreq: 'weekly', image: '/images/slider/pweb.webp', imageTitle: 'Book Free VIP Site Visit Puraniks Abitante' },
+  { slug: 'bavdhan-real-estate', priority: '0.85', changefreq: 'weekly', image: '/images/slider/pweb.webp', imageTitle: 'Bavdhan Real Estate Market & Property Prices 2026' }
+];
+
+export function resolveCanonicalSlug(slug) {
+  const s = slug.toLowerCase();
+  if (CANONICAL_HUBS.some(h => h.slug === s)) return s;
+
+  if (s.includes('4-bhk') || s.includes('5-bhk') || s.includes('duplex') || s.includes('penthouse') || s.includes('sky')) {
+    return 'puraniks-abitante-4-bhk';
+  }
+  if (s.includes('2-5-bhk') || s.includes('2.5-bhk') || s.includes('867-sq-ft') || s.includes('908-sq-ft')) {
+    return 'puraniks-abitante-2-5-bhk';
+  }
+  if (s.includes('1-bhk') || s.includes('1bhk')) return '1-bhk-flats-bavdhan';
+  if (s.includes('2-bhk') || s.includes('2bhk') || s.includes('692-sq-ft') || s.includes('733-sq-ft')) return '2-bhk-flats-bavdhan';
+  if (s.includes('3-bhk') || s.includes('3bhk') || s.includes('1113-sq-ft') || s.includes('jodi')) return '3-bhk-flats-bavdhan';
+  if (s.includes('master-plan')) return 'puraniks-abitante-master-plan';
+  if (s.includes('floor-plan') || s.includes('carpet-area')) return 'puraniks-abitante-floor-plans';
+  if (s.includes('price') || s.includes('cost') || s.includes('rate') || s.includes('payment') || s.includes('maintenance') || s.includes('loan') || s.includes('offer')) {
+    return 'puraniks-abitante-fiore-price';
+  }
+  if (s.includes('rera') || s.includes('p521000')) return 'puraniks-abitante-rera';
+  if (s.includes('ready-possession') || s.includes('possession') || s.includes('construction-status')) return 'puraniks-abitante-ready-possession';
+  if (s.includes('site-visit') || s.includes('sample-flat') || s.includes('contact') || s.includes('sales-office') || s.includes('booking')) {
+    return 'puraniks-abitante-site-visit';
+  }
+  if (s.includes('amenit') || s.includes('club-azzurro')) return 'puraniks-abitante-amenities';
+  if (s.includes('brochure')) return 'puraniks-abitante-brochure';
+  if (s.includes('review')) return 'puraniks-abitante-reviews';
+  if (s.includes('invest') || s.includes('nri') || s.includes('resale') || s.includes('rent')) return 'puraniks-abitante-investment';
+  if (s.includes('-vs-')) return 'puraniks-abitante-vs-baner';
+  if (s.includes('puranik-builders') || s.includes('puraniks-pune') || s.includes('puranik-pune') || s.includes('puranik-projects') || s.includes('aldea') || s.includes('sayama')) {
+    return 'puranik-builders';
+  }
+  if (s.includes('connectivity') || s.includes('location') || s.includes('address') || s.includes('near-') || s.includes('schools') || s.includes('hospitals') || s.includes('golf') || s.includes('shopping')) {
+    return 'bavdhan-connectivity';
+  }
+  if (s.includes('bavdhan') && !s.includes('puranik') && !s.includes('abitante')) {
+    return 'bavdhan-real-estate';
+  }
+  if (s.includes('flats-in-')) return 'bavdhan-real-estate';
+
+  return 'puraniks-abitante-fiore';
+}

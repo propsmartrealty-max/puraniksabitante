@@ -83,10 +83,10 @@ test('All merchant feed items have identifier_exists=false and standard pricing'
 
 // 4. Sitemaps
 console.log('\n4. Auditing Sitemaps (Googlebot Indexing)...');
-test('sitemap.xml has URLs and valid ISO timestamps', () => {
+test('sitemap.xml has clean canonical URLs and valid ISO timestamps', () => {
   const content = fs.readFileSync('public/sitemap.xml', 'utf8');
   const locs = content.match(/<loc>(.*?)<\/loc>/g) || [];
-  if (locs.length < 50) throw new Error(`Only ${locs.length} URLs in sitemap`);
+  if (locs.length < 25) throw new Error(`Only ${locs.length} URLs in sitemap`);
 });
 
 test('image-sitemap.xml exists and contains floor plan renders', () => {

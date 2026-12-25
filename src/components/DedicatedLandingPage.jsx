@@ -88,32 +88,12 @@ export default function DedicatedLandingPage({
     setIsSubmitting(true);
 
     try {
-      fetch("/api/lead", {
+      await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...leadForm,
           source: `Dedicated Page: ${slug}`
-        })
-      }).catch(err => console.log("Edge lead logged"));
-
-      await fetch("https://formsubmit.co/ajax/propsmartrealty@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify({
-          _subject: `⚡ Dedicated Landing Lead: ${leadForm.name} - ${title}`,
-          _template: "table",
-          _captcha: "false",
-          Page_Title: title,
-          Page_Slug: slug,
-          Buyer_Name: leadForm.name,
-          Phone_Number: leadForm.phone,
-          Email: leadForm.email || "Not Provided",
-          Configuration: leadForm.config,
-          Submitted_At: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })
         })
       });
     } catch (err) {

@@ -85,7 +85,7 @@ export async function onRequest(context) {
 
 ## Official Inquiries & Site Bookings
 - **Direct Sales Office:** +91-77440-09295
-- **Official Email:** sales@puranikbuilders.com / propsmartrealty@gmail.com
+- **Official Email:** sales@puranikbuilders.com
 - **Verified Web Portal:** https://puraniksabitante.in${pathname}
 `;
     return new Response(markdownDossier, {

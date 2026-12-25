@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import DedicatedLandingPage from '../components/DedicatedLandingPage.jsx';
-import { resolveSiloData } from '../data/siloResolver.js';
+import { resolveSiloData, resolveCanonicalSlug } from '../data/siloResolver.js';
 
 export function getStaticPaths() {
   const routes = [
@@ -837,7 +837,7 @@ export function getStaticPaths() {
       title: r.title, 
       description: r.description, 
       h1: r.title.split('|')[0].trim(),
-      canonical: `https://puraniksabitante.in/${r.slug}` 
+      canonical: `https://puraniksabitante.in/${resolveCanonicalSlug(r.slug)}` 
     }
   }));
 }

@@ -1,25 +1,152 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>Puraniks Abitante Fiore Bavdhan Official Feed</title>
-  <subtitle>Official project timeline and updates for Puraniks Abitante Fiore, Bavdhan Budruk, Pune.</subtitle>
+  <title>Puraniks Abitante Fiore Bavdhan Official Atom Feed</title>
+  <subtitle>Official research articles, market guides, and milestone updates for Puraniks Abitante Fiore, Bavdhan Budruk, Pune.</subtitle>
   <link href="https://puraniksabitante.in/feed.xml" rel="self" />
   <link href="https://puraniksabitante.in/" />
   <id>https://puraniksabitante.in/</id>
-  <updated>2026-09-12T18:00:00+05:30</updated>
+  <updated>2026-12-25T12:26:56.478Z</updated>
 
   <entry>
     <title>Puraniks Abitante Phase 2A Receives Occupancy Certificate (OC)</title>
     <link href="https://puraniksabitante.in/puraniks-abitante-rera-phase-2a" />
     <id>https://puraniksabitante.in/puraniks-abitante-rera-phase-2a</id>
-    <updated>2026-09-12T12:00:00+05:30</updated>
+    <updated>2026-10-12T12:00:00+05:30</updated>
     <summary>Phase 2A (MahaRERA: P52100020202) ready possession milestone with completed OC in Bavdhan Budruk, Pune.</summary>
   </entry>
 
   <entry>
-    <title>Official 2026 Cost Sheet &amp; Price List Released for Abitante Fiore</title>
-    <link href="https://puraniksabitante.in/puraniks-abitante-fiore-price" />
-    <id>https://puraniksabitante.in/puraniks-abitante-fiore-price</id>
-    <updated>2026-09-13T00:00:00+05:30</updated>
-    <summary>Transparent all-inclusive pricing: 1 BHK from ₹59 Lakhs*, 2 BHK from ₹72.99 Lakhs*, 3 BHK from ₹1.10 Crore*.</summary>
+    <title>Pune Real Estate Investment Guide 2026: Capital Appreciation &amp; Micro-Market Heatmap</title>
+    <link href="https://puraniksabitante.in/articles/pune-real-estate-investment-guide-2026" />
+    <id>https://puraniksabitante.in/articles/pune-real-estate-investment-guide-2026</id>
+    <updated>2026-11-20T09:00:00+05:30</updated>
+    <category term="Market Intelligence" />
+    <summary>Detailed 2026 Pune real estate investment guide: West Pune capital growth analysis, 4.8% rental yields in Bavdhan, and ROI comparison across Hinjewadi and Baner.</summary>
+  </entry>
+
+  <entry>
+    <title>Bavdhan vs Hinjewadi vs Baner: The Ultimate 2026 Homebuyers Dilemma Resolved</title>
+    <link href="https://puraniksabitante.in/articles/bavdhan-vs-hinjewadi-vs-baner-homebuyers-guide" />
+    <id>https://puraniksabitante.in/articles/bavdhan-vs-hinjewadi-vs-baner-homebuyers-guide</id>
+    <updated>2026-11-15T10:00:00+05:30</updated>
+    <category term="Locality Comparison" />
+    <summary>Comparing Bavdhan, Hinjewadi, and Baner for buying a home in Pune: price per sq ft, pollution levels, traffic, schools, and overall quality of life.</summary>
+  </entry>
+
+  <entry>
+    <title>Puraniks Abitante Fiore MahaRERA Legal Verification: 4 Phases, OC Status &amp; Title Clearance</title>
+    <link href="https://puraniksabitante.in/articles/puraniks-abitante-fiore-maharera-legal-verification" />
+    <id>https://puraniksabitante.in/articles/puraniks-abitante-fiore-maharera-legal-verification</id>
+    <updated>2026-11-10T11:00:00+05:30</updated>
+    <category term="Legal & RERA" />
+    <summary>Complete transparency report on the 4 registered MahaRERA phases of Puraniks Abitante Fiore (P52100020202, P52100020238, P52100048353, P52100049352).</summary>
+  </entry>
+
+  <entry>
+    <title>How Chandani Chowk Flyover &amp; Metro Line 3 Extension Transformed Bavdhan Property Value</title>
+    <link href="https://puraniksabitante.in/articles/chandani-chowk-metro-line-3-impact-bavdhan-real-estate" />
+    <id>https://puraniksabitante.in/articles/chandani-chowk-metro-line-3-impact-bavdhan-real-estate</id>
+    <updated>2026-11-05T12:00:00+05:30</updated>
+    <category term="Infrastructure" />
+    <summary>In-depth infrastructure catalyst breakdown detailing the 5-minute commute to Kothrud, Hinjewadi expressway corridor, and Pune Metro extension to Bavdhan.</summary>
+  </entry>
+
+  <entry>
+    <title>Top Luxury Residential Townships in West Pune Ranked: Nature, Amenities &amp; Value</title>
+    <link href="https://puraniksabitante.in/articles/top-luxury-townships-in-west-pune-ranking" />
+    <id>https://puraniksabitante.in/articles/top-luxury-townships-in-west-pune-ranking</id>
+    <updated>2026-10-28T14:00:00+05:30</updated>
+    <category term="Township Living" />
+    <summary>Evaluation of the best integrated townships in Pune: comparing Puraniks Abitante Fiore 45-acre hillside Italian master plan with Kolte Patil, Rohan, and Megapolis.</summary>
+  </entry>
+
+  <entry>
+    <title>NRI Property Buying Guide Pune: Dual Currency Booking, FEMA Norms &amp; 5.8% Rental Yields</title>
+    <link href="https://puraniksabitante.in/articles/nri-property-buying-guide-pune-taxation-roi" />
+    <id>https://puraniksabitante.in/articles/nri-property-buying-guide-pune-taxation-roi</id>
+    <updated>2026-10-20T15:00:00+05:30</updated>
+    <category term="NRI Advisory" />
+    <summary>Essential guide for Non-Resident Indians (NRIs in UAE, US, UK, Singapore) purchasing luxury property in Pune: FEMA guidelines, repatriation, and tax incentives.</summary>
+  </entry>
+
+  <entry>
+    <title>Pune Metro Line 3 Extension to Bavdhan &amp; Hinjewadi: Stations, Route Map &amp; Property Price Surge</title>
+    <link href="https://puraniksabitante.in/articles/pune-metro-line-3-hinjewadi-bavdhan-connectivity-impact" />
+    <id>https://puraniksabitante.in/articles/pune-metro-line-3-hinjewadi-bavdhan-connectivity-impact</id>
+    <updated>2026-11-22T08:30:00+05:30</updated>
+    <category term="Infrastructure" />
+    <summary>Complete report on Pune Metro Line 3 (Hinjewadi to Civil Court) and proposed Bavdhan spur: stations, travel time reductions, and real estate appreciation forecasts.</summary>
+  </entry>
+
+  <entry>
+    <title>Bavdhan Property Price Trends 2026-2027: Rates Per Sq.Ft, Historic Growth &amp; ROI Forecast</title>
+    <link href="https://puraniksabitante.in/articles/bavdhan-property-price-forecast-2026-2027" />
+    <id>https://puraniksabitante.in/articles/bavdhan-property-price-forecast-2026-2027</id>
+    <updated>2026-11-18T10:30:00+05:30</updated>
+    <category term="Market Intelligence" />
+    <summary>Authoritative Bavdhan property rate analysis 2026-2027: per square foot price trends, rental appreciation rates, and 3-year return on investment forecast.</summary>
+  </entry>
+
+  <entry>
+    <title>Pune Stamp Duty &amp; Registration Charges 2026: Complete Calculation &amp; Zero Stamp Duty Waiver Guide</title>
+    <link href="https://puraniksabitante.in/articles/stamp-duty-registration-charges-pune-2026-zero-scheme" />
+    <id>https://puraniksabitante.in/articles/stamp-duty-registration-charges-pune-2026-zero-scheme</id>
+    <updated>2026-11-12T11:45:00+05:30</updated>
+    <category term="Home Buying Guide" />
+    <summary>How to calculate stamp duty and registration fees in Pune for 2026: government rates, metro cess, and how Puraniks Abitante Zero Stamp Duty saves buyers up to ₹7 Lakhs.</summary>
+  </entry>
+
+  <entry>
+    <title>1 BHK vs 2 BHK for Real Estate Investment in West Pune: Rental Yields, Resale &amp; Capital Growth</title>
+    <link href="https://puraniksabitante.in/articles/1-bhk-vs-2-bhk-investment-pune-it-corridor" />
+    <id>https://puraniksabitante.in/articles/1-bhk-vs-2-bhk-investment-pune-it-corridor</id>
+    <updated>2026-11-08T09:15:00+05:30</updated>
+    <category term="Market Intelligence" />
+    <summary>Investor analysis: should you buy a 1 BHK or 2 BHK near Hinjewadi and Bavdhan? Detailed breakdown of rental demand, maintenance costs, and capital liquidity.</summary>
+  </entry>
+
+  <entry>
+    <title>Oxygen-Rich Hillside Living in West Pune: Why Bavdhan Air Quality Index (AQI) Beats City Centers</title>
+    <link href="https://puraniksabitante.in/articles/oxygen-rich-hillside-living-health-benefits-pune" />
+    <id>https://puraniksabitante.in/articles/oxygen-rich-hillside-living-health-benefits-pune</id>
+    <updated>2026-10-31T07:45:00+05:30</updated>
+    <category term="Township Living" />
+    <summary>Scientific study on Bavdhan microclimate: how 45-acre hillside greenery, 1,000+ native trees, and Juliet Balcony Gardens lower AQI pollution and boost resident wellness.</summary>
+  </entry>
+
+  <entry>
+    <title>Home Loan Guide 2026: SBI, HDFC, ICICI Interest Rates, PMAY &amp; Section 24B Tax Savings</title>
+    <link href="https://puraniksabitante.in/articles/home-loan-interest-rates-tax-benefits-pune-2026" />
+    <id>https://puraniksabitante.in/articles/home-loan-interest-rates-tax-benefits-pune-2026</id>
+    <updated>2026-10-25T11:00:00+05:30</updated>
+    <category term="Home Buying Guide" />
+    <summary>Current home loan interest rates from 8.35%: bank loan eligibility calculation, Section 24B ₹2 Lakh interest deduction, and pre-approved offers at Puraniks Abitante.</summary>
+  </entry>
+
+  <entry>
+    <title>Puranik Builders 35-Year Heritage: Track Record, 46+ Landmark Projects &amp; Construction Quality Audit</title>
+    <link href="https://puraniksabitante.in/articles/puranik-builders-35-year-legacy-pune-landmark-track-record" />
+    <id>https://puraniksabitante.in/articles/puranik-builders-35-year-legacy-pune-landmark-track-record</id>
+    <updated>2026-10-15T12:30:00+05:30</updated>
+    <category term="Legal & RERA" />
+    <summary>Developer review of Puranik Builders Ltd: 35 years in real estate, 10,000+ delivered families, 5.5 million sq.ft constructed, and quality standards in Bavdhan.</summary>
+  </entry>
+
+  <entry>
+    <title>Living in Bavdhan: Top CBSE/ICSE Schools, Multispecialty Hospitals &amp; Lifestyle Hotspots</title>
+    <link href="https://puraniksabitante.in/articles/best-schools-colleges-hospitals-bavdhan-civic-guide" />
+    <id>https://puraniksabitante.in/articles/best-schools-colleges-hospitals-bavdhan-civic-guide</id>
+    <updated>2026-10-08T16:00:00+05:30</updated>
+    <category term="Locality Comparison" />
+    <summary>Complete social infrastructure guide to Bavdhan Pune: Ryan International, Sanskriti School, Chellaram Hospital, Oxford Golf Resort, and shopping malls.</summary>
+  </entry>
+
+  <entry>
+    <title>Ready Possession (OC Received) vs Under Construction Flats in Bavdhan: Risk, GST &amp; Price Guide</title>
+    <link href="https://puraniksabitante.in/articles/ready-possession-vs-under-construction-flats-pune" />
+    <id>https://puraniksabitante.in/articles/ready-possession-vs-under-construction-flats-pune</id>
+    <updated>2026-09-28T14:15:00+05:30</updated>
+    <category term="Home Buying Guide" />
+    <summary>Should you buy a ready-to-move OC flat or an under-construction home at Puraniks Abitante Fiore? Comparing 0% GST savings, price differences, and handover schedules.</summary>
   </entry>
 </feed>

@@ -1,57 +1,16 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { BookOpen, Sparkles, TrendingUp, ShieldCheck, MapPin, ArrowRight, Calendar, UserCheck } from 'lucide-react';
+import { ARTICLES_DATA } from '../../data/articlesData.js';
 
-const articles = [
-  {
-    slug: 'pune-real-estate-investment-guide-2026',
-    title: 'Pune Real Estate Investment Guide 2026: Capital Appreciation & Micro-Market Heatmap',
-    description: 'Comprehensive research into Pune real estate market dynamics: rental yields, capital growth, and why West Pune (Bavdhan, Baner, Hinjewadi) leads investor returns.',
-    date: 'September 2026',
-    readTime: '8 min read',
-    category: 'Market Intelligence'
-  },
-  {
-    slug: 'bavdhan-vs-hinjewadi-vs-baner-homebuyers-guide',
-    title: 'Bavdhan vs Hinjewadi vs Baner: The Ultimate 2026 Homebuyers Dilemma Resolved',
-    description: 'Direct side-by-side comparison of Bavdhan, Hinjewadi, and Baner: price per square foot, air quality index, commute times via Chandani Chowk, and livability.',
-    date: 'September 2026',
-    readTime: '10 min read',
-    category: 'Locality Comparison'
-  },
-  {
-    slug: 'puraniks-abitante-fiore-maharera-legal-verification',
-    title: 'Puraniks Abitante Fiore MahaRERA Legal Verification: 4 Phases, OC Status & Title Clearance',
-    description: 'Complete transparency report on the 4 registered MahaRERA phases of Puraniks Abitante Fiore (P52100020202, P52100020238, P52100048353, P52100049352).',
-    date: 'August 2026',
-    readTime: '6 min read',
-    category: 'Legal & RERA'
-  },
-  {
-    slug: 'chandani-chowk-metro-line-3-impact-bavdhan-real-estate',
-    title: 'How Chandani Chowk Flyover & Metro Line 3 Extension Transformed Bavdhan Property Value',
-    description: 'In-depth infrastructure catalyst breakdown detailing the 5-minute commute to Kothrud, Hinjewadi expressway corridor, and Pune Metro extension to Bavdhan.',
-    date: 'August 2026',
-    readTime: '7 min read',
-    category: 'Infrastructure'
-  },
-  {
-    slug: 'top-luxury-townships-in-west-pune-ranking',
-    title: 'Top Luxury Residential Townships in West Pune Ranked: Nature, Amenities & Value',
-    description: 'Evaluation of the best integrated townships in Pune: comparing Puraniks Abitante Fiore 45-acre hillside Italian master plan with Kolte Patil, Rohan, and Megapolis.',
-    date: 'July 2026',
-    readTime: '9 min read',
-    category: 'Township Living'
-  },
-  {
-    slug: 'nri-property-buying-guide-pune-taxation-roi',
-    title: 'NRI Property Buying Guide Pune: Dual Currency Booking, FEMA Norms & 5.8% Rental Yields',
-    description: 'Essential handbook for Non-Resident Indians (NRIs in US, UK, UAE, Singapore) investing in Pune luxury real estate: tax exemptions, PoA, and repatriation laws.',
-    date: 'July 2026',
-    readTime: '8 min read',
-    category: 'NRI Advisory'
-  }
-];
+const articles = ARTICLES_DATA.map(a => ({
+  slug: a.slug,
+  title: a.title,
+  description: a.metaDescription,
+  date: a.date,
+  readTime: a.readTime,
+  category: a.category
+}));
 
 const pageTitle = "Pune Real Estate Research & Editorial Hub | Puraniks Abitante Fiore Bavdhan";
 const pageDescription = "Authoritative Pune real estate market intelligence, MahaRERA legal verifications, Bavdhan vs Hinjewadi vs Baner comparisons, and NRI property guides.";
@@ -148,7 +107,7 @@ const pageDescription = "Authoritative Pune real estate market intelligence, Mah
           <h2 class="text-xl sm:text-2xl font-black text-[#0F172A] uppercase tracking-tight">
             Featured Research Papers &amp; Guides
           </h2>
-          <p class="text-xs text-slate-500 mt-0.5">Updated continuously by PropSmart Realty Research Desk</p>
+          <p class="text-xs text-slate-500 mt-0.5">Updated continuously by Puraniks Abitante Fiore Research Desk</p>
         </div>
         <span class="text-xs font-bold text-amber-800 bg-amber-100 px-3 py-1 rounded-lg">
           {articles.length} In-Depth Guides
